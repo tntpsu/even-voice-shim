@@ -2,7 +2,7 @@
 
 Push-to-talk speech-to-text for [Even Realities G2](https://www.evenrealities.com) plugins. Workaround for the missing on-device STT API in `@evenrealities/even_hub_sdk`.
 
-> **Status:** v0.1.0 — pre-stable. Vendor by copy or git submodule. **Not on npm yet** — the API surface is intentionally unstable until either (a) it stabilizes through use, or (b) Even Realities ships a native STT bridge method and this whole package becomes deletable.
+> **Status:** v0.2.0, pre-stable and not published to npm. The shim is not itself an Even Hub plugin; consuming apps pin and verify their own SDK.
 
 ## What this is
 
