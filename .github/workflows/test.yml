@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Check shared quirks
+        run: |
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/tntpsu/Cue/main/KNOWN_QUIRKS.md -o "$RUNNER_TEMP/EVEN-KNOWN-QUIRKS.md"
+          diff -u "$RUNNER_TEMP/EVEN-KNOWN-QUIRKS.md" KNOWN_QUIRKS.md
